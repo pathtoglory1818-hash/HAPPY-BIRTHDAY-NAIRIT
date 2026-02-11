@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday NAIRIT!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap');
+
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #feca57;
+            --bg: #2d3436;
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* --- INTRO / GUN OVERLAY STYLES --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .gun-container {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gun-wrapper {
+            position: relative;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .gun-wrapper:hover {
+            transform: scale(1.1);
+        }
+
+        .gun-icon {
+            font-size: 6rem;
+            display: block;
+            transform: scaleX(-1); 
+        }
+
+        /* Recoil Animation */
+        .recoil {
+            animation: kickback 0.2s ease-out;
+        }
+
+        @keyframes kickback {
+            0% { transform: scaleX(-1) rotate(0deg) translateX(0); }
+            20% { transform: scaleX(-1) rotate(20deg) translateX(-15px); } 
+            100% { transform: scaleX(-1) rotate(0deg) translateX(0); }
+        }
+
+        /* Muzzle Flash */
+        .muzzle-flash {
+            position: absolute;
+            top: -20px;
+            right: -30px; 
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #fff, #ffaa00, transparent);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .flash-active {
+            animation: flashAnim 0.1s ease-out;
+        }
+
+        @keyframes flashAnim {
+            0% { opacity: 1; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        /* Bullet Animation */
+        .bullet {
+            position: absolute;
+            top: 30px; 
+            right: 0;
+            width: 15px;
+            height: 6px;
+            background-color: gold;
+            border-radius: 2px;
+            opacity: 0;
+            z-index: 5;
+            box-shadow: 0 0 10px gold;
+        }
+
+        .bullet-fired {
+            opacity: 1;
+            animation: shootBullet 0.5s linear forwards;
+        }
+
+        @keyframes shootBullet {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(1000px); } 
+        }
+
+        .click-text {
+            color: white;
+            margin-top: 30px;
+            font-size: 1.2rem;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* --- MAIN SITE STYLES --- */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #2d3436 0%, #000000 100%);
+            padding: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+            text-shadow: 0 0 10px rgba(254, 202, 87, 0.5);
+        }
+
+        p.subtitle {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            color: #dfe6e9;
+        }
+
+        .gallery-section {
+            padding: 50px 20px;
+            background-color: #000000;
+            color: #00ffff;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- FLIP CARD ANIMATION --- */
+        .card {
+            background-color: transparent;
+            width: 100%;
+            height: 380px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-radius: 15px;
+        }
+
+        .card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-front {
+            background-color: white;
+            color: black;
+            padding: 10px;
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card-front .caption {
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .card-back {
+            /* Default fallback */
+            background-color: var(--secondary);
+            color: #2d3436;
+            transform: rotateY(180deg);
+            padding: 20px;
+        }
+
+        .card-back h3 {
+            font-family: 'Pacifico', cursive;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .message-section {
+            padding: 60px 20px;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .message-box {
+            background: rgba(255,255,255,0.2);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #000;
+            font-size: 0.9rem;
+            color: #00ffff;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-30px);}
+            60% {transform: translateY(-15px);}
+        }
+
+        #sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="blast-sound" src="blast.mp3" preload="auto"></audio>
+    <audio id="happy-music" src="happy.mp3" preload="auto" loop></audio> 
+
+    <div id="intro-overlay">
+        <div class="gun-container" onclick="triggerGunshot()">
+            <div class="gun-wrapper">
+                <span class="gun-icon">🔫</span>
+                <div class="muzzle-flash"></div>
+                <div class="bullet"></div>
+            </div>
+            <div class="click-text">Click to Start the Party!</div>
+        </div>
+    </div>
+
+    <canvas id="sparkles"></canvas>
+
+    <header>
+        <h1>Happy Birthday NAIRIT!</h1>
+        <p class="subtitle">Wishing you a day filled with laughter, joy, and unforgettable moments. Here's to another amazing year!</p>
+    </header>
+
+    <section class="gallery-section">
+        <h2>WISH GALLARY</h2>
+        <br>
+        <div class="gallery-container">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj1.png" alt="Raj Photo 1" onerror="this.src='https://via.placeholder.com/300?text=Raj+1'">
+                        <div class="caption">The Legend</div>
+                    </div>
+                    <div class="card-back" style="background-color: #ff6b6b; color: white;">
+                        <h3>Stay Epic</h3>
+                        <p>"May your year be as legendary as you are!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj2.png" alt="Raj Photo 2" onerror="this.src='https://via.placeholder.com/300?text=Raj+2'">
+                        <div class="caption">Good Times</div>
+                    </div>
+                    <div class="card-back" style="background-color: #54a0ff; color: white;">
+                        <h3>No Regrets</h3>
+                        <p>"Here's to more laughter and less adulting this year."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj3.png" alt="Raj Photo 3" onerror="this.src='https://via.placeholder.com/300?text=Raj+3'">
+                        <div class="caption">Big Smiles</div>
+                    </div>
+                    <div class="card-back" style="background-color: #1dd1a1; color: white;">
+                        <h3>Shine On</h3>
+                        <p>"Keep smiling! It’s your best accessory."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj4.png" alt="Raj Photo 4" onerror="this.src='https://via.placeholder.com/300?text=Raj+4'">
+                        <div class="caption">Celebration</div>
+                    </div>
+                    <div class="card-back" style="background-color: #feca57; color: #2d3436;">
+                        <h3>Cake Day!</h3>
+                        <p>"Calories don't count on your birthday. Enjoy!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj5.png" alt="Raj Photo 5" onerror="this.src='https://via.placeholder.com/300?text=Raj+5'">
+                        <div class="caption">Childhood</div>
+                    </div>
+                    <div class="card-back" style="background-color: #5f27cd; color: white;">
+                        <h3>Young at Heart</h3>
+                        <p>"Growing old is mandatory, growing up is optional!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj6.png" alt="Raj Photo 6" onerror="this.src='https://via.placeholder.com/300?text=Raj+6'">
+                        <div class="caption">Graduation</div>
+                    </div>
+                    <div class="card-back" style="background-color: #ff9ff3; color: #2d3436;">
+                        <h3>Dream Big</h3>
+                        <p>"May all your candles’ wishes come true today."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj7.png" alt="Raj Photo 7" onerror="this.src='https://via.placeholder.com/300?text=Raj+7'">
+                        <div class="caption">Adventure</div>
+                    </div>
+                    <div class="card-back" style="background-color: #48dbfb; color: #2d3436;">
+                        <h3>Explore</h3>
+                        <p>"The world is yours to conquer. Happy Birthday!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj8.png" alt="Raj Photo 8" onerror="this.src='https://via.placeholder.com/300?text=Raj+8'">
+                        <div class="caption">Cool Dude</div>
+                    </div>
+                    <div class="card-back" style="background-color: #ff9f43; color: white;">
+                        <h3>Age Gracefully</h3>
+                        <p>"You make aging look like a piece of cake."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj9.png" alt="Raj Photo 9" onerror="this.src='https://via.placeholder.com/300?text=Raj+9'">
+                        <div class="caption">Work Mode</div>
+                    </div>
+                    <div class="card-back" style="background-color: #00d2d3; color: white;">
+                        <h3>Success</h3>
+                        <p>"Wishing you a year of breakthroughs and triumphs."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj10.png" alt="Raj Photo 10" onerror="this.src='https://via.placeholder.com/300?text=Raj+10'">
+                        <div class="caption">Family</div>
+                    </div>
+                    <div class="card-back" style="background-color: #8395a7; color: white;">
+                        <h3>Blessed</h3>
+                        <p>"Wishing you peace, love, and joy with your loved ones."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj11.png" alt="Raj Photo 11" onerror="this.src='https://via.placeholder.com/300?text=Raj+11'">
+                        <div class="caption">Friends</div>
+                    </div>
+                    <div class="card-back" style="background-color: #2e86de; color: white;">
+                        <h3>Besties</h3>
+                        <p>"So grateful to have a friend like you. Have a blast!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="raj12.png" alt="Raj Photo 12" onerror="this.src='https://via.placeholder.com/300?text=Raj+12'">
+                        <div class="caption">Crazy</div>
+                    </div>
+                    <div class="card-back" style="background-color: #c8d6e5; color: #2d3436;">
+                        <h3>Stay Wild</h3>
+                        <p>"Stay wild, stay free, and never change!"</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="message-section">
+        <div class="message-box">
+            <h2>🎉 Making History 🎉</h2>
+            <p>May this year bring you as much happiness as you bring to everyone around you. Keep shining!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with ❤️ for NAIRIT</p>
+    </footer>
+
+    <script>
+        function triggerGunshot() {
+            const overlay = document.getElementById('intro-overlay');
+            const gunIcon = document.querySelector('.gun-icon');
+            const flash = document.querySelector('.muzzle-flash');
+            const bullet = document.querySelector('.bullet');
+            const text = document.querySelector('.click-text');
+            const blastAudio = document.getElementById('blast-sound');
+            const happyAudio = document.getElementById('happy-music');
+
+            // 1. Play Sound immediately
+            blastAudio.currentTime = 0;
+            blastAudio.volume = 1.0;
+            blastAudio.play().catch(e => console.log("Audio error:", e));
+
+            // 2. Animate Gun Recoil
+            gunIcon.classList.add('recoil');
+
+            // 3. Animate Muzzle Flash
+            flash.classList.add('flash-active');
+
+            // 4. Fire Bullet
+            bullet.classList.add('bullet-fired');
+
+            // 5. Hide Text
+            text.style.opacity = '0';
+
+            // 6. Flash Screen White & Transition
+            setTimeout(() => {
+                overlay.style.backgroundColor = 'white'; // Screen flash
+                
+                setTimeout(() => {
+                    overlay.style.opacity = '0';
+                    overlay.style.pointerEvents = 'none';
+                    
+                    // Start Sparkles background
+                    initSparkles(); 
+
+                    // Start Background Music
+                    happyAudio.volume = 0.6; 
+                    happyAudio.play().catch(e => console.log("Happy audio error:", e));
+
+                }, 200); // Short delay for the white flash to be visible
+
+            }, 100);
+        }
+
+        // --- SPARKLE LOGIC ---
+        let canvas, ctx, particles, colors;
+
+        function initSparkles() {
+            canvas = document.getElementById('sparkles');
+            ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            
+            colors = ['255, 107, 107', '254, 202, 87', '29, 209, 161', '84, 160, 255', '255, 255, 255'];
+
+            for (let i = 0; i < 200; i++) {
+                particles.push(new Sparkle());
+            }
+            animateSparkles();
+        }
+
+        function Sparkle() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 3 + 1;
+            this.speedY = Math.random() * 1.5 + 0.5;
+            this.speedX = (Math.random() - 0.5) * 1;
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.alpha = Math.random();
+            this.fadeSpeed = (Math.random() * 0.02) + 0.005; 
+            if (Math.random() > 0.5) this.fadeSpeed *= -1;
+        }
+
+        Sparkle.prototype.update = function() {
+            this.y -= this.speedY;
+            this.x += this.speedX;
+            this.alpha += this.fadeSpeed;
+            if (this.alpha <= 0.1 || this.alpha >= 1) this.fadeSpeed *= -1;
+
+            if (this.y < 0) {
+                this.y = canvas.height;
+                this.x = Math.random() * canvas.width;
+            }
+            if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        };
+
+        Sparkle.prototype.draw = function() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = `rgb(${this.color})`;
+            ctx.fill();
+        };
+
+        function animateSparkles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateSparkles);
+        }
+
+        window.addEventListener('resize', () => {
+            if(canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+    </script>
+</body>
+</html>
